@@ -17,6 +17,7 @@
       <a href="{{ url_for('orders') }}" {% if active in ['orders', 'order_detail', 'order_assign'] %}aria-current="page"{% endif %}><span class="icon icon-orders" aria-hidden="true"></span> Orders</a>
       <a href="{{ url_for('shipments') }}" {% if active in ['shipments', 'shipment_detail', 'shipment_crew'] %}aria-current="page"{% endif %}><span class="icon icon-shipments" aria-hidden="true"></span> Shipments</a>
       <a href="{{ url_for('drivers') }}" {% if active in ['drivers', 'driver_detail'] %}aria-current="page"{% endif %}><span class="icon icon-drivers" aria-hidden="true"></span> Drivers</a>
+      <a href="{{ url_for('records.employees') }}" {% if active in ['records.employees', 'records.employee'] %}aria-current="page"{% endif %}><span class="icon icon-drivers" aria-hidden="true"></span> Employees</a>
       <a href="{{ url_for('vehicles') }}" {% if active in ['vehicles', 'vehicle_detail'] %}aria-current="page"{% endif %}><span class="icon icon-vehicles" aria-hidden="true"></span> Vehicles</a>
       <a href="{{ url_for('receipts') }}" {% if active in ['receipts', 'receipt_detail'] %}aria-current="page"{% endif %}><span class="icon icon-receipts" aria-hidden="true"></span> Delivery receipts</a>
       <span class="nav-label nav-divider">INVENTORY &amp; DIRECTORY</span>
@@ -25,8 +26,9 @@
       <a href="{{ url_for('warehouses') }}" {% if active in ['warehouses', 'warehouse_detail'] %}aria-current="page"{% endif %}><span class="icon icon-warehouse" aria-hidden="true"></span> Warehouses</a>
       <a href="{{ url_for('movements') }}" {% if active in ['movements', 'movement_detail'] %}aria-current="page"{% endif %}><span class="icon icon-movements" aria-hidden="true"></span> Inventory movements</a>
       <a class="nav-new" href="{{ url_for('order_new') }}" {% if active == 'order_new' %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> New order</a>
+      <a href="{{ url_for('records.hub') }}" {% if active in ['records.hub', 'records.new', 'records.directory'] %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> Add records</a>
     </nav>
-    <div class="sidebar-footer"><span></span><div>{{ 'Online class demo' if config.RENDER_HOSTED else 'Local demo' }}<small>{{ 'Changes reset on restart' if config.RENDER_HOSTED else 'SQLite database' }}</small></div></div>
+    <div class="sidebar-footer"><span></span><div>{{ 'Public class demo' if g.public_guest else 'Online class demo' if config.RENDER_HOSTED else 'Local demo' }}<small>{{ 'Synthetic sample data' if g.public_guest else 'Changes reset on restart' if config.RENDER_HOSTED else 'SQLite database' }}</small></div></div>
   </aside>
   <main id="content">
     {% for category, message in get_flashed_messages(with_categories=true) %}<div class="flash {{ 'error' if category == 'error' else '' }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</div>{% endfor %}

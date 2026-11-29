@@ -139,6 +139,15 @@ dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
 .order-form { max-width: 950px; }
 .order-form section { padding: 20px 23px; border-bottom: 1px solid var(--line); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 20px; margin: 14px 0 0; }
+.entry-directory ul { list-style: none; padding: 0; margin: 0; }
+.entry-directory li { padding: .55rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
+.entry-directory li:last-child { border-bottom: 0; }
+.people-filters { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; padding: 1rem; }
+.people-filters label { flex: 1 1 12rem; }
+.assessment { border-top: 1px solid var(--line); padding: .85rem 0; }
+.assessment summary { cursor: pointer; font-weight: 700; }
+.assessment .location-grid { margin-top: .8rem; }
+.record-pagination { display: flex; gap: 1rem; align-items: center; padding: 1rem; }
 label small { color: var(--muted); font-weight: 400; }
 #price { display: block; margin-top: 3px; }
 .form-actions { padding: 15px 23px; display: flex; gap: 10px; justify-content: flex-end; }

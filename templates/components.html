@@ -65,7 +65,7 @@
 </select></div>
 <div><label for="vehicle">Vehicle</label><select name="vehicle" id="vehicle" data-selected="{{ vehicle_id }}" required>
   {% for row in fleet if row.driverID == driver_id %}
-    {% for vehicle in row.vehicles %}<option value="{{ vehicle.id }}" {% if vehicle_id == vehicle.id %}selected{% endif %}>{{ vehicle.type }} · {{ vehicle.plate }} · {{ vehicle.id }}</option>{% endfor %}
+    {% for vehicle in row.vehicles %}<option value="{{ vehicle.id }}" {% if vehicle_id == vehicle.id %}selected{% endif %}>{{ vehicle.body or vehicle.type }} · {{ vehicle.plate }} · {{ vehicle.id }} · {{ vehicle.payload }} kg / {{ vehicle.volume }} m³</option>{% endfor %}
   {% else %}<option value="">Choose a driver first</option>{% endfor %}
 </select></div>
 {% endmacro %}

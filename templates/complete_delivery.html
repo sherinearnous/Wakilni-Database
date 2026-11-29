@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Complete {{ shipment.shipmentID }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('shipment_detail',shipment_id=shipment.shipmentID) }}">‹ Shipment {{ shipment.shipmentID }}</a>
+<header class="page-head"><div><p class="eyebrow">DELIVERY HANDOFF</p><h1>Complete delivery</h1><p class="subtitle">{{ order.orderTrackingNumber }} · Confirm the actual times to record pickup stock, mark delivery complete, and create the receipt.</p></div></header>
+{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" class="panel order-form"><input type="hidden" name="token" value="{{ token }}"><section><h2>Actual times</h2>
+<p class="form-note">Planned times are shown as a starting point. Replace them with the actual times before confirming.</p><div class="form-grid">
+{% for key, label in [('dispatch','Dispatch'),('pickup_arrival','Pickup arrival'),('pickup_departure','Pickup departure'),('delivery_arrival','Delivery arrival'),('delivery_departure','Delivery departure and receipt')] %}
+<label>{{ label }}<input type="datetime-local" name="{{ key }}" required value="{{ dates.get(key,'') }}"></label>{% endfor %}</div></section>
+<div class="form-actions"><button class="button primary">Save completion and receipt</button></div></form>
+{% endblock %}

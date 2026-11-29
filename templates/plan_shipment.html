@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Plan shipment{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('records.hub') }}">‹ Add records</a>
+<header class="page-head"><div><p class="eyebrow">DISPATCH</p><h1>Plan a shipment</h1><p class="subtitle">Start with a pending, unallocated order. The next form saves the shipment, stops and allocation together.</p></div>
+<a class="button secondary" href="{{ url_for('order_new') }}">Add order first</a></header>
+<section class="panel"><form method="get" class="search-form"><label>Tracking number or business group<input name="q" value="{{ q }}"></label><button class="button primary">Find order</button></form>
+<div class="table-wrap"><table><thead><tr><th>Tracking number</th><th>Business group</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a class="record" href="{{ url_for('order_assign',order_id=r.orderID) }}">{{ r.orderTrackingNumber }}</a></td><td>{{ r.businessgroupName }}</td></tr>
+{% else %}<tr><td colspan="2">No eligible order matches the search.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

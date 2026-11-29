@@ -2,7 +2,7 @@
 {% from "components.html" import badge, filters, pagination %}
 {% block title %}Shipments{% endblock %}
 {% block content %}
-<header class="page-head"><div><p class="eyebrow">DISPATCH</p><h1>Shipments</h1><p class="subtitle">Find routes, check assigned drivers, and follow shipment stops.</p></div></header>
+<header class="page-head"><div><p class="eyebrow">DISPATCH</p><h1>Shipments</h1><p class="subtitle">Find routes, check assigned drivers, and follow shipment stops.</p></div><a class="button primary" href="{{ url_for('records.new',kind='shipments') }}">Plan shipment</a></header>
 <section class="panel">
   {{ filters('shipments', 'Shipment ID, driver, or vehicle plate', q, filter_controls, clear_args, has_filters) }}
   {% if rows %}

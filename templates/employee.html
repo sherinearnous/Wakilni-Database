@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "components.html" import badge %}
+{% block title %}{{ employee.firstName }} {{ employee.lastName }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('records.employees') }}">‹ All employees</a>
+<header class="page-head"><div><p class="eyebrow">EMPLOYEE · {{ employee.employeeID }}</p><h1>{{ employee.firstName }} {{ employee.lastName }}</h1><p class="subtitle">{{ employee.jobTitle }} · {{ employee.departmentName }}</p></div>{{ badge(employee.employmentStatus) }}</header>
+<div class="details-grid">{% for title, keys in groups.items() %}
+<section class="panel detail"><h2>{{ title }}</h2><dl>
+{% for k in keys %}<dt>{{ label(k) }}</dt><dd>
+{% if k == 'warehouseID' %}<a class="text-link" href="{{ url_for('warehouse_detail',warehouse_id=employee.warehouseID) }}">{{ employee.warehouseName }}</a>
+{% elif k == 'departmentID' %}{{ employee.departmentName }}
+{% elif k == 'supervisorID' and employee.supervisorID %}<a class="text-link" href="{{ url_for('records.employee',employee_id=employee.supervisorID) }}">{{ employee.supervisorName }}</a>
+{% elif k == 'driverID' and employee.driverID %}<a class="text-link" href="{{ url_for('driver_detail',driver_id=employee.driverID) }}">{{ employee.driverID }}</a>
+{% else %}{{ employee[k] if employee[k] is not none else '—' }}{% endif %}</dd>{% endfor %}
+</dl></section>{% endfor %}
+<section class="panel detail"><h2>Direct reports</h2>{% for report in reports %}
+<p><a class="text-link" href="{{ url_for('records.employee',employee_id=report.employeeID) }}">{{ report.firstName }} {{ report.lastName }}</a> · {{ report.jobTitle }}</p>
+{% else %}<p class="form-note">No direct reports.</p>{% endfor %}</section></div>
+<section class="panel detail section-gap"><div class="panel-head"><h2>Ergonomic assessments</h2><a class="button secondary" href="{{ url_for('records.new',kind='assessments',employeeID=employee.employeeID) }}">Add assessment</a></div>
+{% if history %}
+<p class="form-note">Latest assessment · {{ latest.lastPhysicalAssessmentDate }}. Lift figures describe the recorded assessment conditions.</p>
+{% for a in history %}<details class="assessment" {% if loop.first %}open{% endif %}><summary>{{ a.assessmentDate }}</summary><dl class="location-grid">
+{% for k in a.keys() if k not in ('employeeID','assessmentDate') %}<div><dt>{{ label(k) }}</dt><dd>{{ a[k] if a[k] is not none else '—' }}</dd></div>{% endfor %}
+</dl></details>{% endfor %}{% else %}<p class="form-note">No assessment recorded.</p>{% endif %}
+</section>
+<section class="panel detail section-gap"><h2>Recent inventory movements handled</h2>{% for m in moves %}
+<p><a class="text-link" href="{{ url_for('movement_detail',movement_no=m.movementNo) }}">#{{ m.movementNo }}</a> · {{ m.inventorymovementType }} · {{ m.dateAndTime }}</p>
+{% else %}<p class="form-note">No linked movements.</p>{% endfor %}</section>
+{% endblock %}

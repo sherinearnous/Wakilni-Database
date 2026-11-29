@@ -5,7 +5,8 @@
 <a class="back" href="{{ url_for('shipments') }}">‹ All shipments</a>
 <header class="page-head"><div><p class="eyebrow">SHIPMENT DETAILS</p><h1>{{ shipment.shipmentID }}</h1>
   <p class="subtitle"><a class="text-link" href="{{ url_for('driver_detail', driver_id=shipment.driverID) }}">{{ shipment.driverName }}</a> · <a class="text-link" href="{{ url_for('vehicle_detail', vehicle_id=shipment.vehicleID) }}">{{ shipment.vehicleRegistrationNo }}</a> · {{ shipment.shipmentMethod }}</p></div><div class="header-actions">{{ badge(shipment.shipmentStatus) }}
-  {% if shipment.shipmentStatus == 'Planned' %}<a class="button primary" href="{{ url_for('shipment_crew', shipment_id=shipment.shipmentID) }}"><span class="icon icon-drivers" aria-hidden="true"></span> Change driver or vehicle</a>{% endif %}</div></header>
+  {% if shipment.shipmentStatus == 'Planned' %}<a class="button secondary" href="{{ url_for('shipment_crew', shipment_id=shipment.shipmentID) }}"><span class="icon icon-drivers" aria-hidden="true"></span> Change driver or vehicle</a>{% endif %}
+  {% if can_complete %}<a class="button primary" href="{{ url_for('records.complete', shipment_id=shipment.shipmentID) }}">Complete delivery</a>{% endif %}</div></header>
 <section class="panel detail">
   <h2>Dispatch schedule</h2>
   <dl class="inline-details"><div><dt>Planned dispatch</dt><dd>{{ shipment.plannedDispatchDateAndTime }}</dd></div>
@@ -13,7 +14,7 @@
     <div><dt>Final arrival time</dt><dd>{{ shipment.actualArrivalTime or '—' }}</dd></div></dl>
 </section>
 <section class="panel">
-  <div class="panel-head"><h2>Shipment stops</h2></div>
+  <div class="panel-head"><h2>Shipment stops</h2>{% if shipment.shipmentStatus == 'Planned' %}<a class="button secondary" href="{{ url_for('records.new',kind='shipment-stops',shipmentID=shipment.shipmentID) }}">Add delivery stop</a>{% endif %}</div>
   <div class="table-wrap"><table><thead><tr><th>Stop</th><th>Action</th><th>Location</th><th>Planned arrival</th><th>Actual arrival</th><th>Units</th><th>Status</th></tr></thead><tbody>
   {% for row in stops %}
   <tr><td>{{ row.shipmentStopNo }}</td><td>{{ row.shipmentstopActionType }}</td>

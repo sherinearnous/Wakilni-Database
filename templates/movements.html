@@ -3,7 +3,7 @@
 {% block title %}Inventory movements{% endblock %}
 {% block content %}
 <header class="page-head"><div><p class="eyebrow">INVENTORY</p><h1>Inventory movements</h1>
-  <p class="subtitle">See inbound stock, outbound picks, transfers, and adjustments recorded in SQLite.</p></div></header>
+  <p class="subtitle">See inbound stock, outbound picks, transfers, and adjustments recorded in SQLite.</p></div><a class="button primary" href="{{ url_for('records.new',kind='movements') }}">Add inventory movement</a></header>
 <section class="panel">
   {% if product %}
   <div class="scope-bar"><span>Showing movements for</span>

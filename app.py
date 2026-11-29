@@ -8,6 +8,7 @@ import sqlite3
 
 from flask import Flask, Response, abort, flash, g, redirect, render_template, request, session, url_for
 from dispatch import LICENSES, METHODS, assign, assignment_options, reassign_shipment, shipment_fleet
+from records import VEHICLE_GROUPS, completion_plan, connect as records_blueprint, label as record_label
 
 
 ROOT = Path(__file__).resolve().parent
@@ -22,8 +23,11 @@ PAGE_SIZE = 15
 
 app = Flask(__name__)
 render_hosted = os.environ.get("RENDER") == "true"
+public_demo = render_hosted and os.environ.get("WAKILNI_PUBLIC_DEMO", "true") == "true"
 app.config.from_mapping(
-    DATABASE=os.environ.get("WAKILNI_DATABASE", ROOT / "wakilni_demo.sqlite"),
+    DATABASE=os.environ.get("WAKILNI_DATABASE", ROOT / ("wakilni_operator.sqlite" if public_demo else "wakilni_demo.sqlite")),
+    PUBLIC_DATABASE=ROOT / "wakilni_demo.sqlite",
+    PUBLIC_DEMO=public_demo,
     SECRET_KEY=os.environ.get("WAKILNI_SECRET_KEY") or secrets.token_hex(32),
     RENDER_HOSTED=render_hosted,
     DEMO_PASSWORD=os.environ.get("WAKILNI_DEMO_PASSWORD", ""),
@@ -32,21 +36,32 @@ app.config.from_mapping(
     MAX_CONTENT_LENGTH=64 * 1024,
 )
 
+OPERATOR_PAGES = {
+    "order_new", "order_assign", "shipment_crew",
+    "records.hub", "records.new", "records.complete", "records.plan",
+}
+
 
 @app.before_request
 def protect_online_demo():
     password = app.config["DEMO_PASSWORD"]
-    if app.config["RENDER_HOSTED"] and len(password) < 12:
-        return Response("Set a demo password of at least 12 characters before opening the online site.\n", 503)
-    if not password or request.endpoint == "health":
-        return None
-
     auth = request.authorization
-    if (
-        auth and auth.type == "basic"
+    authorized = (
+        password and auth and auth.type == "basic"
         and secrets.compare_digest((auth.username or "").encode("utf-8"), b"professor")
         and secrets.compare_digest((auth.password or "").encode("utf-8"), password.encode("utf-8"))
-    ):
+    )
+    hosted = app.config["RENDER_HOSTED"]
+    if app.config["PUBLIC_DEMO"]:
+        g.public_guest = not authorized or len(password) < 12
+        if (g.public_guest and request.method in ("GET", "HEAD")
+                and request.endpoint not in OPERATOR_PAGES):
+            return None
+    elif request.endpoint == "health" or (not password and not hosted):
+        return None
+    if hosted and len(password) < 12:
+        return Response("Operator access needs a configured demo password.\n", 503)
+    if authorized:
         return None
     return Response("Use the demo login to open Wakilni.\n", 401,
                     {"WWW-Authenticate": 'Basic realm="Wakilni class demo", charset="UTF-8"',
@@ -57,6 +72,8 @@ def protect_online_demo():
 def health():
     try:
         db().execute('SELECT orderID FROM "Order" LIMIT 1').fetchone()
+        db().execute('SELECT employeeID FROM Employee LIMIT 1').fetchone()
+        db().execute('SELECT vehicleID FROM VehicleSpecification LIMIT 1').fetchone()
     except sqlite3.Error:
         return Response("Unavailable\n", 503)
     return Response("OK\n", 200, mimetype="text/plain")
@@ -64,8 +81,9 @@ def health():
 
 def db():
     if "db" not in g:
-        path = Path(app.config["DATABASE"]).resolve()
-        g.db = sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=5)
+        visitor = g.get("public_guest", False)
+        path = Path(app.config["PUBLIC_DATABASE" if visitor else "DATABASE"]).resolve()
+        g.db = sqlite3.connect(path.as_uri() + ("?mode=ro" if visitor else "?mode=rw"), uri=True, timeout=5)
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db
@@ -134,8 +152,9 @@ FROM Warehouse w LEFT JOIN PostalCode pc USING (addressPostalCode)
 LEFT JOIN City c USING (addressCity) LEFT JOIN District d USING (addressDistrict)
 """
 WAREHOUSES_FIELDS = "w.*, pc.addressCity, c.addressDistrict, d.addressCountry"
-VEHICLES_FROM = "FROM Vehicle v LEFT JOIN Driver d USING (vehicleID)"
-VEHICLES_FIELDS = "v.*, d.driverID, d.driverFirstName || ' ' || d.driverLastName AS driverName"
+VEHICLES_FROM = """FROM Vehicle v LEFT JOIN Driver d USING (vehicleID)
+                   LEFT JOIN VehicleSpecification vs USING (vehicleID)"""
+VEHICLES_FIELDS = "v.*, d.driverID, d.driverFirstName || ' ' || d.driverLastName AS driverName, vs.bodyType, vs.make, vs.model"
 MOVEMENT_STATES = ("Completed", "In Progress", "Pending", "Cancelled")
 MOVEMENT_TYPES = ("Inbound", "Outbound", "Transfer", "Adjustment")
 MOVEMENTS_FROM = """
@@ -417,7 +436,9 @@ def driver_detail(driver_id):
         f"""SELECT {SHIPMENTS_FIELDS} {SHIPMENTS_FROM} WHERE s.driverID = ?
             ORDER BY {date_key('s.plannedDispatchDateAndTime')} DESC, s.shipmentID DESC""", (driver_id,)
     ).fetchall()
-    return render_template("driver.html", driver=driver, categories=categories, phones=phones, emails=emails, routes=routes)
+    employee = conn.execute("SELECT employeeID FROM Employee WHERE driverID=?", (driver_id,)).fetchone()
+    return render_template("driver.html", driver=driver, categories=categories, phones=phones, emails=emails,
+                           routes=routes, employee=employee)
 
 
 @app.get("/warehouses")
@@ -453,17 +474,22 @@ def warehouse_detail(warehouse_id):
            FROM BusinessGroupWarehouse bgw JOIN "Business Group" b USING (businessgroupID)
            WHERE bgw.warehouseID = ? ORDER BY b.businessgroupName, b.businessgroupID""", (warehouse_id,),
     ).fetchall()
-    return render_template("warehouse.html", warehouse=warehouse, aisles=aisles, rentals=rentals)
+    employees = conn.execute("SELECT count(*) FROM Employee WHERE warehouseID=?", (warehouse_id,)).fetchone()[0]
+    return render_template("warehouse.html", warehouse=warehouse, aisles=aisles, rentals=rentals, employees=employees)
 
 
 @app.get("/vehicles")
 def vehicles():
     context = list_page(
-        VEHICLES_FIELDS, VEHICLES_FROM, ("v.vehicleID", "v.vehicleType", "v.vehicleRegistrationNo"),
+        VEHICLES_FIELDS, VEHICLES_FROM, ("v.vehicleID", "v.vehicleType", "v.vehicleRegistrationNo", "vs.bodyType", "vs.make", "vs.model"),
         "v.vehicleID",
         (
             ("status", "Operational status", "v.vehicleOperationalStatus = ?", ("Active", "In Maintenance", "Out of Service")),
             ("vehicle_type", "Vehicle type", "v.vehicleType = ?", VEHICLE_TYPES),
+            ("body_type", "Body or truck configuration", "vs.bodyType = ?",
+             tuple(row[0] for row in db().execute("SELECT DISTINCT bodyType FROM VehicleBodyType ORDER BY bodyType"))),
+            ("fuel_type", "Powertrain", "vs.fuelType = ?",
+             ("Petrol", "Diesel", "Hybrid", "Electric", "LPG", "CNG", "Other")),
             ("driver_assignment", "Driver assignment", "CASE WHEN d.driverID IS NULL THEN 'unassigned' ELSE 'assigned' END = ?",
              (("assigned", "Assigned"), ("unassigned", "Unassigned"))),
         ),
@@ -478,7 +504,9 @@ def vehicle_detail(vehicle_id):
     if vehicle is None:
         abort(404)
     shipment = conn.execute(f"SELECT {SHIPMENTS_FIELDS} {SHIPMENTS_FROM} WHERE s.vehicleID = ?", (vehicle_id,)).fetchone()
-    return render_template("vehicle.html", vehicle=vehicle, shipment=shipment, license=LICENSES.get(vehicle["vehicleType"]))
+    spec = conn.execute("SELECT * FROM VehicleSpecification WHERE vehicleID = ?", (vehicle_id,)).fetchone()
+    return render_template("vehicle.html", vehicle=vehicle, shipment=shipment, license=LICENSES.get(vehicle["vehicleType"]),
+                           spec=spec, specification_groups=VEHICLE_GROUPS, spec_label=record_label)
 
 
 @app.get("/inventory-movements")
@@ -523,7 +551,9 @@ def movement_detail(movement_no):
            FROM ProductInventoryMovement pm JOIN Product p USING (productID)
            WHERE pm.movementNo = ? ORDER BY p.productName, p.productID""", (movement_no,)
     ).fetchall()
-    return render_template("movement.html", movement=movement, items=items)
+    handler = conn.execute("""SELECT e.employeeID, e.firstName || ' ' || e.lastName AS name
+        FROM MovementEmployee me JOIN Employee e USING (employeeID) WHERE me.movementNo=?""", (movement_no,)).fetchone()
+    return render_template("movement.html", movement=movement, items=items, handler=handler)
 
 
 @app.get("/delivery-receipts")
@@ -591,7 +621,8 @@ def shipment_detail(shipment_id):
            FROM "Delivery Receipt" r JOIN "Order" o USING (orderID)
            WHERE r.shipmentID = ? ORDER BY r.invoiceID""", (shipment_id,)
     ).fetchall()
-    return render_template("shipment.html", shipment=shipment, stops=stops, manifest=manifest, receipts=receipts)
+    return render_template("shipment.html", shipment=shipment, stops=stops, manifest=manifest, receipts=receipts,
+                           can_complete=completion_plan(conn, shipment_id) is not None)
 
 
 @app.route("/shipments/<shipment_id>/crew", methods=["GET", "POST"])
@@ -746,6 +777,9 @@ def order_new():
         "new.html", token=token, form=request.form, error=error, payments=PAYMENT_METHODS,
         demo_min=DEMO_TIME.isoformat(timespec="minutes"), **form_choices(),
     ), 400 if error else 200
+
+
+app.register_blueprint(records_blueprint(db, DEMO_TIME, DATE_FORMAT))
 
 
 @app.errorhandler(404)

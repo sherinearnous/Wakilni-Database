@@ -8,7 +8,7 @@ function listVehicles(selected) {
   vehicle.replaceChildren(new Option(row ? "Choose a compatible vehicle" : "Choose a driver first", ""));
   vehicle.disabled = !row;
   for (const item of row?.vehicles ?? []) {
-    vehicle.add(new Option(`${item.type} · ${item.plate} · ${item.id} · License ${item.license}`,
+    vehicle.add(new Option(`${item.body || item.type} · ${item.plate} · ${item.id} · ${item.payload} kg / ${item.volume} m³ · License ${item.license}`,
       item.id, false, item.id === selected));
   }
   showTransfer(row);

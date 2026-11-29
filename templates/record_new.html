@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Add {{ title|lower }}{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('records.hub') }}">‹ Add records</a>
+<header class="page-head"><div><p class="eyebrow">NEW RECORD</p><h1>Add {{ title|lower }}</h1>
+{% if kind == 'vehicles' %}<p class="subtitle">Choose the dispatch class and body configuration. Rated payload and cargo volume are used to match shipments.</p>
+{% elif kind == 'employees' %}<p class="subtitle">Enter employment details and add the first ergonomic assessment when available.</p>
+{% elif kind == 'receipts' %}<p class="subtitle">Use the final completed shipment. For a planned delivery, use <a class="text-link" href="{{ url_for('shipments') }}">Complete delivery</a> on its shipment page to save the receipt with the handoff.</p>
+{% elif kind == 'shipment-allocations' %}<p class="subtitle">The selected planned shipment must serve the receiving location and have space for the full pending order.</p>
+{% elif kind == 'shipment-stops' %}<p class="subtitle">Append a pending delivery stop to a planned route.</p>
+{% elif kind == 'movements' %}<p class="subtitle">Choose the storage bin and at least one product. Enter additional products below.</p>{% endif %}
+</div></header>
+{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" class="panel order-form record-entry">
+<input type="hidden" name="token" value="{{ token }}">
+{% for heading, fields in groups %}
+<section><h2>{{ heading }}</h2><div class="form-grid">
+{% for f in fields %}
+<label for="{{ f.name }}">{{ f.label }}{% if not f.required %} <small>Optional</small>{% endif %}
+{% if f.choices is not none %}
+<select name="{{ f.name }}" id="{{ f.name }}" {% if f.required %}required{% endif %}>
+<option value="">Choose {{ f.label|lower }}</option>
+{% for value, text in f.choices %}<option value="{{ value }}" {% if form.get(f.name) == value %}selected{% endif %}>{{ text }}</option>{% endfor %}
+</select>
+{% else %}
+<input id="{{ f.name }}" name="{{ f.name }}" type="{{ f.type }}" value="{{ form.get(f.name,'') }}"
+ {% if f.type == 'number' %}step="{{ f.step }}"{% endif %} {% if f.required %}required{% endif %}>
+{% endif %}
+</label>
+{% endfor %}
+</div></section>
+{% endfor %}
+{% if kind == 'movements' %}
+<section><h2>Additional products</h2><div id="extra-lines">
+{% for i in range(form.getlist('extra_product')|length if form.getlist('extra_product') else 1) %}
+<div class="form-grid extra-line"><label>Product<select name="extra_product"><option value="">Choose a product</option>
+{% for value, text in groups[1][1][0].choices %}<option value="{{ value }}" {% if form.getlist('extra_product') and form.getlist('extra_product')[i] == value %}selected{% endif %}>{{ text }}</option>{% endfor %}
+</select></label><label>Quantity<input type="number" name="extra_quantity" min="1" max="9999" step="1" value="{{ form.getlist('extra_quantity')[i] if form.getlist('extra_quantity') else '' }}"></label></div>
+{% endfor %}
+</div><button type="button" class="button secondary section-gap" id="add-line">Add another product</button></section>
+{% endif %}
+<div class="form-actions"><a class="button secondary" href="{{ url_for('records.hub') }}">Cancel</a><button class="button primary" type="submit">Save {{ title|lower }}</button></div>
+</form>
+{% endblock %}
+{% block script %}<script src="{{ url_for('static', filename='records.js') }}" defer></script>{% endblock %}

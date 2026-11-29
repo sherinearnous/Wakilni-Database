@@ -6,6 +6,7 @@
 <header class="page-head"><div><p class="eyebrow">WAREHOUSE · {{ warehouse.warehouseID }}</p><h1>{{ warehouse.warehouseName }}</h1>
   <p class="subtitle">{{ warehouse.warehouseType }}{% if warehouse.addressCity %} · {{ warehouse.addressCity }}{% endif %}</p></div>
   <div class="header-actions"><a class="button secondary" href="{{ url_for('products', warehouse=warehouse.warehouseID) }}">View stored products</a>
+  <a class="button secondary" href="{{ url_for('records.employees', warehouse=warehouse.warehouseID) }}">Employees ({{ employees }})</a>
   <a class="button secondary" href="{{ url_for('movements', warehouse=warehouse.warehouseID) }}"><span class="icon icon-movements" aria-hidden="true"></span> Inventory movements</a></div></header>
 <div class="details-grid">
   <section class="panel detail storage">

@@ -37,8 +37,9 @@ def fleet_options(conn, load, shipment=None):
         (shipment_id,),
     ).fetchall()
     vehicles = conn.execute(
-        """SELECT v.*, d.driverID AS owner
+        """SELECT v.*, d.driverID AS owner, spec.bodyType
            FROM Vehicle v LEFT JOIN Driver d USING (vehicleID)
+           LEFT JOIN VehicleSpecification spec USING (vehicleID)
            WHERE v.vehicleOperationalStatus = 'Active'
              AND NOT EXISTS (SELECT 1 FROM Shipment s WHERE s.vehicleID = v.vehicleID AND s.shipmentID <> ?)
            ORDER BY v.vehicleType, v.vehicleID""",
@@ -58,7 +59,8 @@ def fleet_options(conn, load, shipment=None):
             transferable = can_transfer and vehicle["vehicleID"] == shipment["vehicleID"] and vehicle["owner"] == shipment["driverID"]
             if LICENSES[vehicle["vehicleType"]] in licenses and (vehicle["owner"] in (None, driver["driverID"]) or transferable):
                 matches.append(dict(id=vehicle["vehicleID"], type=vehicle["vehicleType"], plate=vehicle["vehicleRegistrationNo"],
-                                    license=LICENSES[vehicle["vehicleType"]], owner=vehicle["owner"]))
+                                    license=LICENSES[vehicle["vehicleType"]], owner=vehicle["owner"],
+                                    body=vehicle["bodyType"], payload=vehicle["maxVehicleWeight"], volume=vehicle["maxVehicleCapacity"]))
         if matches:
             matches.sort(key=lambda vehicle: vehicle["id"] != driver["vehicleID"])
             fleet.append(dict(driver, vehicles=matches, earliest=joined.isoformat()))
