@@ -13,6 +13,7 @@
         <dt>Address</dt><dd>{{ [order.addressBuilding, order.addressStreet, order.addressCity]|select|join(', ') or '—' }}</dd>
         <dt>Created</dt><dd>{{ order.orderDateAndTime }}</dd>
         <dt>Requested delivery</dt><dd>{{ order.requestedDeliveryDateAndTime or '—' }}</dd>
+        <dt>Booking slot</dt><dd>{{ order.bookingSlot|booking_time }}{% if order.bookingSlot %} · Beirut time{% endif %}</dd>
         <dt>Payment method</dt><dd>{{ order.orderPaymentMethod }}</dd>
         {% if order.orderDescription %}<dt>Notes</dt><dd>{{ order.orderDescription }}</dd>{% endif %}
     </dl>

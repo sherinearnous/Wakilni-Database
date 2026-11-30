@@ -25,10 +25,10 @@
 </section>
 <section class="panel">
   <div class="panel-head"><h2>Allocated orders</h2></div>
-  <div class="table-wrap"><table><thead><tr><th>Tracking number</th><th>Allocated units</th><th>Order status</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th>Tracking number</th><th>Allocated units</th><th>Order status</th><th>Booking slot</th></tr></thead><tbody>
   {% for row in manifest %}
   <tr><td><a class="record" href="{{ url_for('order_detail', order_id=row.orderID) }}">{{ row.orderTrackingNumber }}</a></td>
-      <td>{{ row.quantityAllocatedPerProduct }}</td><td>{{ badge(row.status) }}</td></tr>
+    <td>{{ row.quantityAllocatedPerProduct }}</td><td>{{ badge(row.status) }}</td><td class="date">{{ row.bookingSlot|booking_time }}</td></tr>
   {% endfor %}</tbody></table></div>
 </section>
 {% if receipts %}

@@ -3,13 +3,14 @@
 {% macro order_table(rows, show_order_details=false) %}
   <div class="table-wrap">
     <table>
-      <thead><tr><th scope="col">Tracking number</th><th scope="col">Business group</th><th scope="col">Destination</th><th scope="col">Status</th><th scope="col">Created</th></tr></thead>
+      <thead><tr><th scope="col">Tracking number</th><th scope="col">Business group</th><th scope="col">Destination</th><th scope="col">Status</th><th scope="col">Created</th>{% if show_order_details %}<th scope="col">Booking slot</th>{% endif %}</tr></thead>
       <tbody>
         {% for row in rows %}
         <tr>
           <td><a class="record" href="{{ url_for('order_detail', order_id=row.orderID) }}">{{ row.orderTrackingNumber }}</a>{% if show_order_details %}<small class="cell-secondary">{{ row.orderType }} · {{ row.orderPaymentMethod }}</small>{% endif %}</td>
           <td>{{ row.businessgroupName }}</td><td>{{ row.addressCity or '—' }}</td>
           <td>{{ badge(row.status) }}</td><td class="date">{{ row.orderDateAndTime }}</td>
+          {% if show_order_details %}<td class="date">{{ row.bookingSlot|booking_time }}</td>{% endif %}
         </tr>
         {% endfor %}
       </tbody>

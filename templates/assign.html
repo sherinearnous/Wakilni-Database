@@ -5,6 +5,7 @@
 <a class="back" href="{{ url_for('order_detail', order_id=order.orderID) }}">‹ {{ order.orderTrackingNumber }}</a>
 <header class="page-head"><div><p class="eyebrow">DISPATCH PLANNING</p><h1>Assign shipment</h1>
   <p class="subtitle">{{ order.orderTrackingNumber }} · {{ order.businessgroupName }} · {{ options.units|number }} units</p></div></header>
+{% if order.bookingSlot %}<p class="form-note">Booking slot {{ order.bookingSlot|booking_time }} Beirut time. The planned delivery stop must match this time.</p>{% endif %}
 {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
 <section class="panel detail assign-card">
   <h2><span class="icon icon-shipments" aria-hidden="true"></span> Use a planned shipment</h2>
@@ -22,7 +23,9 @@
 </section>
 <section class="panel detail assign-card">
   <h2><span class="icon icon-plus" aria-hidden="true"></span> Create a planned shipment</h2>
-  {% if options.fleet and options.pickups %}
+  {% if order.bookingSlot and not options.booked_departure %}
+  <p class="form-note">The booking slot is too early to create a new route from the current demo time.</p>
+  {% elif options.fleet and options.pickups %}
   <p class="form-note">The site adds a pickup and a delivery stop. Both stay pending until the shipment is handled.</p>
   <form method="post">
     <input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="mode" value="new">

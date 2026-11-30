@@ -71,7 +71,7 @@ def protect_online_demo():
 @app.get("/health")
 def health():
     try:
-        db().execute('SELECT orderID FROM "Order" LIMIT 1').fetchone()
+        db().execute('SELECT orderID, bookingSlot FROM "Order" LIMIT 1').fetchone()
         db().execute('SELECT employeeID FROM Employee LIMIT 1').fetchone()
         db().execute('SELECT vehicleID FROM VehicleSpecification LIMIT 1').fetchone()
     except sqlite3.Error:
@@ -104,6 +104,11 @@ def money(value):
 @app.template_filter("number")
 def number(value):
     return f"{value:,}"
+
+
+@app.template_filter("booking_time")
+def booking_time(value):
+    return datetime.fromisoformat(value).strftime(DATE_FORMAT) if value else "No slot"
 
 
 def date_key(column):
@@ -191,11 +196,12 @@ def home():
                            open_shipments=open_shipments, group_count=group_count, status_rows=status_rows)
 
 
-def date_filters(column, caption):
-    day = f"substr(({date_key(column)}), 1, 8)"
+def date_filters(column, caption, prefix="", iso=False):
+    day = (f"replace(substr({column}, 1, 10), '-', '')" if iso
+           else f"substr(({date_key(column)}), 1, 8)")
     return (
-        ("from_date", f"{caption} from", f"{day} >= ?", None),
-        ("to_date", f"{caption} through", f"{day} <= ?", None),
+        (f"{prefix}from_date", f"{caption} from", f"{day} >= ?", None),
+        (f"{prefix}to_date", f"{caption} through", f"{day} <= ?", None),
     )
 
 
@@ -261,6 +267,9 @@ def orders():
             ("payment", "Payment method", "o.orderPaymentMethod = ?", PAYMENT_METHODS),
             ("city", "Destination city", "p.addressCity = ?",
              lookup_choices("SELECT addressCity, addressCity FROM City ORDER BY addressCity")),
+            ("booking", "Booking slot", "CASE WHEN o.bookingSlot IS NULL THEN 'none' ELSE 'booked' END = ?",
+             (("booked", "Has a booking slot"), ("none", "No booking slot"))),
+            *date_filters("o.bookingSlot", "Booking date", "booking_", iso=True),
             *date_filters("o.orderDateAndTime", "Order date"),
         ),
     )
@@ -332,7 +341,7 @@ def order_assign(order_id):
     except ValueError as exc:
         flash(str(exc), "error")
         return redirect(url_for("order_detail", order_id=order_id), code=303)
-    default_time = max(options["earliest"], DEMO_TIME + timedelta(days=1))
+    default_time = options["booked_departure"] or max(options["earliest"], DEMO_TIME + timedelta(days=1))
     return render_template("assign.html", order=order, options=options, token=token, error=error,
                            methods=METHODS, default_time=default_time.isoformat(timespec="minutes"),
                            form=request.form), 400 if error else 200
@@ -599,7 +608,8 @@ def shipments():
 
 @app.get("/shipments/<shipment_id>")
 def shipment_detail(shipment_id):
-    shipment = db().execute(
+    conn = db()
+    shipment = conn.execute(
         f"SELECT {SHIPMENTS_FIELDS} {SHIPMENTS_FROM} WHERE s.shipmentID = ?", (shipment_id,)
     ).fetchone()
     if shipment is None:
@@ -612,7 +622,7 @@ def shipment_detail(shipment_id):
            WHERE ss.shipmentID = ? ORDER BY ss.shipmentStopNo""", (shipment_id,)
     ).fetchall()
     manifest = db().execute(
-        """SELECT o.orderID, o.orderTrackingNumber, so.quantityAllocatedPerProduct, o.status
+        """SELECT o.orderID, o.orderTrackingNumber, o.bookingSlot, so.quantityAllocatedPerProduct, o.status
            FROM ShipmentOrder so JOIN "Order" o USING (orderID) WHERE so.shipmentID = ?
            ORDER BY o.orderID""", (shipment_id,)
     ).fetchall()
@@ -714,11 +724,21 @@ def parse_order(form):
         if planned < DEMO_TIME:
             raise ValueError("Choose a delivery time on or after 22 November 2026 at 15:00.")
         requested = planned.strftime(DATE_FORMAT)
-    return int(quantity_text), float(fee), method, notes or None, requested or None
+    booking = form.get("booking_slot", "")
+    if booking:
+        try:
+            if len(booking) != 16:
+                raise ValueError
+            arrival = datetime.fromisoformat(booking)
+            if arrival.isoformat(timespec="minutes") != booking or arrival < DEMO_TIME:
+                raise ValueError
+        except ValueError:
+            raise ValueError("Enter a valid booking date and time on or after 22 November 2026 at 15:00.") from None
+    return int(quantity_text), float(fee), method, notes or None, requested or None, booking or None
 
 
 def insert_order(form):
-    quantity, fee, method, notes, requested = parse_order(form)
+    quantity, fee, method, notes, requested, booking = parse_order(form)
     conn = db()
     with conn:
         conn.execute("BEGIN IMMEDIATE")
@@ -744,9 +764,9 @@ def insert_order(form):
         conn.execute(
             """INSERT INTO "Order" (orderID, orderDescription, orderCreationSite, orderTrackingNumber,
                                      orderDateAndTime, requestedDeliveryDateAndTime, deliveryFee, status,
-                                     orderPaymentMethod, orderType, businesslocationID)
-               VALUES (?, ?, 'Website', ?, ?, ?, ?, 'Pending', ?, 'Delivery', ?)""",
-            (order_id, notes, tracking, DEMO_TIME.strftime(DATE_FORMAT), requested, fee, method, form["location"]),
+                                     orderPaymentMethod, orderType, businesslocationID, bookingSlot)
+               VALUES (?, ?, 'Website', ?, ?, ?, ?, 'Pending', ?, 'Delivery', ?, ?)""",
+            (order_id, notes, tracking, DEMO_TIME.strftime(DATE_FORMAT), requested, fee, method, form["location"], booking),
         )
         conn.execute(
             "INSERT INTO OrderProduct (orderID, productID, productQuantity, unitPriceAtOrder) VALUES (?, ?, ?, ?)",

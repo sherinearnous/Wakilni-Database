@@ -26,6 +26,7 @@
         {% for method in payments %}<option {% if form.get('payment') == method %}selected{% endif %}>{{ method }}</option>{% endfor %}
       </select></label>
       <label>Requested delivery <small>Optional · Beirut time</small><input name="requested" type="datetime-local" min="{{ demo_min }}" value="{{ form.get('requested', '') }}"></label>
+      <label>Booking slot <small>Optional · Preferred arrival date and time in Beirut</small><input name="booking_slot" type="datetime-local" min="{{ demo_min }}" value="{{ form.get('booking_slot', '') }}"></label>
       <label>Notes <small>Optional</small><textarea name="notes" maxlength="255" rows="2" placeholder="Receiving or delivery instructions">{{ form.get('notes', '') }}</textarea></label>
     </div>
   </section>

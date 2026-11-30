@@ -94,7 +94,11 @@ def reassign_shipment(conn, shipment, form):
                  (driver["driverID"], vehicle["id"], shipment["shipmentID"]))
 
 
+DELIVERY_TRAVEL_MINUTES = 65
+
+
 def assignment_options(conn, order, snapshot, date_format):
+    booking = datetime.fromisoformat(order["bookingSlot"]) if order["bookingSlot"] else None
     load = conn.execute(
         """SELECT coalesce(sum(op.productQuantity), 0) AS units,
                   sum(op.productQuantity * (p.unitWeight + .55)) AS kg,
@@ -120,12 +124,15 @@ def assignment_options(conn, order, snapshot, date_format):
              AND EXISTS (
                  SELECT 1 FROM "Shipment Stop" ss WHERE ss.shipmentID = s.shipmentID
                    AND ss.shipmentstopActionType = 'Delivery' AND ss.businesslocationID = ?
+                   AND ss.shipmentstopStatus <> 'Cancelled'
+                   AND (? IS NULL OR ss.plannedStopArrival = ?)
              )
              AND NOT EXISTS (
                  SELECT 1 FROM "Shipment Stop" ss JOIN "Business Location" l USING (businesslocationID)
                  WHERE ss.shipmentID = s.shipmentID AND l.businessgroupID <> ?
              )""",
-        (order["businesslocationID"], order["businessgroupID"]),
+        (order["businesslocationID"], order["bookingSlot"],
+         booking.strftime(date_format) if booking else None, order["businessgroupID"]),
     ).fetchall()
     created = datetime.strptime(order["orderDateAndTime"], date_format)
     compatible = []
@@ -135,8 +142,11 @@ def assignment_options(conn, order, snapshot, date_format):
         if departure > snapshot and departure >= created and payload_fits(combined, route):
             compatible.append((departure, route))
     compatible.sort(key=lambda pair: (pair[0], pair[1]["shipmentID"]))
+    earliest = max(created, snapshot + timedelta(minutes=1))
+    travel_to_delivery = timedelta(minutes=DELIVERY_TRAVEL_MINUTES)
+    booked_departure = booking - travel_to_delivery if booking and booking >= earliest + travel_to_delivery else None
     return dict(units=load["units"], pickups=pickups, fleet=fleet_options(conn, load),
-                routes=[route for _, route in compatible], earliest=max(created, snapshot + timedelta(minutes=1)))
+                routes=[route for _, route in compatible], earliest=earliest, booked_departure=booked_departure)
 
 
 def assign(conn, order, form, snapshot, date_format):
@@ -165,11 +175,14 @@ def create_shipment(conn, order, form, options, date_format):
         raise ValueError("Choose a business-group pickup location and a shipment method.")
     try:
         departure = datetime.strptime(form.get("departure", ""), "%Y-%m-%dT%H:%M")
-        stop_times = [departure + timedelta(minutes=offset) for offset in (15, 25, 65, 75)]
+        stop_times = [departure + timedelta(minutes=offset)
+                      for offset in (15, 25, DELIVERY_TRAVEL_MINUTES, DELIVERY_TRAVEL_MINUTES + 10)]
     except (ValueError, OverflowError):
         raise ValueError("Enter a valid planned dispatch date and time.") from None
     if departure < options["earliest"] or departure.date() < datetime.strptime(driver["driveJoinDate"], "%d/%m/%Y").date():
         raise ValueError("Choose a dispatch time after the demo snapshot and on or after the order creation and driver start dates.")
+    if order["bookingSlot"] and departure != options["booked_departure"]:
+        raise ValueError("Choose the suggested dispatch time so the delivery stop matches the booking slot.")
     sequence = conn.execute("SELECT coalesce(max(CAST(substr(shipmentID, 3) AS INTEGER)), 0) + 1 FROM Shipment").fetchone()[0]
     if sequence > 999999:
         raise ValueError("The demo has reached its shipment ID limit.")
