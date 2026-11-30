@@ -252,3 +252,10 @@ label small { color: var(--muted); font-weight: 400; }
   .assign-inline { grid-template-columns: minmax(0, 1fr); }
   .list-footer { flex-wrap: wrap; }
 }
+.warehouse-blueprint {
+  display: block;
+  width: 100%;
+  min-width: 700px;
+  height: auto;
+  border-radius: 12px;
+}

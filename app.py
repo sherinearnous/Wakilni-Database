@@ -484,7 +484,11 @@ def warehouse_detail(warehouse_id):
            WHERE bgw.warehouseID = ? ORDER BY b.businessgroupName, b.businessgroupID""", (warehouse_id,),
     ).fetchall()
     employees = conn.execute("SELECT count(*) FROM Employee WHERE warehouseID=?", (warehouse_id,)).fetchone()[0]
-    return render_template("warehouse.html", warehouse=warehouse, aisles=aisles, rentals=rentals, employees=employees)
+    blueprint = f"warehouse-layouts/{warehouse['warehouseID']}.svg"
+    if not (ROOT / "static" / blueprint).is_file():
+        blueprint = None
+    return render_template("warehouse.html", warehouse=warehouse, aisles=aisles, rentals=rentals,
+                           employees=employees, blueprint=blueprint)
 
 
 @app.get("/vehicles")

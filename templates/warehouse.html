@@ -33,6 +33,19 @@
     </dl>
   </section>
 </div>
+{% if blueprint %}
+<section class="panel detail">
+  <div class="panel-head split">
+    <h2>Warehouse blueprint</h2>
+    <a class="button secondary small" href="{{ url_for('static', filename=blueprint) }}">Open full-size blueprint</a>
+  </div>
+  <p class="form-note">Synthetic floor plan showing rack sizes, shelf levels, walking aisles, and the loading and unloading dock.</p>
+  <div class="table-wrap">
+    <img class="warehouse-blueprint" src="{{ url_for('static', filename=blueprint) }}" width="1040" height="678" loading="lazy"
+         alt="Warehouse {{ warehouse.warehouseID }} floor plan with four aisles, rack dimensions, a shelf elevation, and dock D01">
+  </div>
+</section>
+{% endif %}
 <section class="panel"><div class="panel-head"><h2>Aisles and zones</h2></div>
   {% if aisles %}<div class="table-wrap"><table><thead><tr><th>Aisle</th><th>Zone</th><th>Inventory locations</th></tr></thead>
     <tbody>{% for row in aisles %}<tr><td>{{ row.inventorylocationAisle }}</td><td>{{ row.inventorylocationZone }}</td><td>{{ row.locations }}</td></tr>{% endfor %}</tbody>

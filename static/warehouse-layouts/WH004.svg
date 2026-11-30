@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 678" role="img" aria-labelledby="title" font-family="Arial,sans-serif"><title id="title">Dbayeh Cross-Dock 04 synthetic warehouse blueprint</title>
+<rect x="0.00" y="0.00" width="1040.00" height="678.00" fill="#fffbf3"/>
+<text x="40.00" y="40.00" fill="#2d3a47" font-size="24" text-anchor="start" font-weight="700">WH004  /  Dbayeh Cross-Dock 04</text>
+<text x="40.00" y="62.00" fill="#536575" font-size="12" text-anchor="start" font-weight="700">SYNTHETIC FLOOR PLAN  •  ALL DIMENSIONS IN METERS</text>
+<rect x="53.00" y="110.00" width="620.16" height="495.00" fill="#fffdf8" stroke="#2d3a47" stroke-width="2"/>
+<rect x="54.00" y="487.76" width="618.16" height="116.24" fill="#f4ead4"/>
+<line x1="135.37" y1="408.37" x2="169.28" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="352.65" x2="169.28" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="296.94" x2="169.28" y2="296.94" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="241.22" x2="169.28" y2="241.22" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="408.37" x2="295.25" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="352.65" x2="295.25" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="296.94" x2="295.25" y2="296.94" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="241.22" x2="295.25" y2="241.22" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="408.37" x2="433.33" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="352.65" x2="433.33" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="289.67" x2="433.33" y2="289.67" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="219.42" x2="433.33" y2="219.42" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="405.14" x2="571.42" y2="405.14" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="342.96" x2="571.42" y2="342.96" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="280.79" x2="571.42" y2="280.79" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="218.61" x2="571.42" y2="218.61" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="198.35" y1="580.77" x2="198.35" y2="471.76" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="471.76" x2="135.37" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="408.37" x2="135.37" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="352.65" x2="135.37" y2="296.94" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="296.94" x2="135.37" y2="241.22" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="241.22" x2="135.37" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="471.76" x2="261.34" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="408.37" x2="261.34" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="352.65" x2="261.34" y2="296.94" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="296.94" x2="261.34" y2="241.22" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="241.22" x2="261.34" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="471.76" x2="399.42" y2="408.37" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="408.37" x2="399.42" y2="352.65" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="352.65" x2="399.42" y2="289.67" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="289.67" x2="399.42" y2="219.42" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="219.42" x2="399.42" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="471.76" x2="537.50" y2="405.14" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="405.14" x2="537.50" y2="342.96" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="342.96" x2="537.50" y2="280.79" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="280.79" x2="537.50" y2="218.61" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="537.50" y1="218.61" x2="537.50" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="471.76" x2="198.35" y2="471.76" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="198.35" y1="471.76" x2="261.34" y2="471.76" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="471.76" x2="399.42" y2="471.76" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="471.76" x2="537.50" y2="471.76" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="135.37" y1="144.72" x2="261.34" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="261.34" y1="144.72" x2="399.42" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="399.42" y1="144.72" x2="537.50" y2="144.72" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="169.28" y="385.36" width="36.34" height="46.03" fill="#f7c8d3" stroke="#344958"/>
+<text x="187.45" y="412.37" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R1</text>
+<rect x="169.28" y="329.64" width="36.34" height="46.03" fill="#f7c8d3" stroke="#344958"/>
+<text x="187.45" y="356.65" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R2</text>
+<rect x="169.28" y="273.92" width="36.34" height="46.03" fill="#f7c8d3" stroke="#344958"/>
+<text x="187.45" y="300.94" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R3</text>
+<rect x="169.28" y="218.21" width="36.34" height="46.03" fill="#f7c8d3" stroke="#344958"/>
+<text x="187.45" y="245.22" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R4</text>
+<rect x="295.25" y="385.36" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="319.48" y="412.37" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R1</text>
+<rect x="295.25" y="329.64" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="319.48" y="356.65" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R2</text>
+<rect x="295.25" y="273.92" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="319.48" y="300.94" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R3</text>
+<rect x="295.25" y="218.21" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="319.48" y="245.22" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R4</text>
+<rect x="433.33" y="385.36" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="457.56" y="412.37" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R1</text>
+<rect x="433.33" y="329.64" width="48.45" height="46.03" fill="#dae5ef" stroke="#344958"/>
+<text x="457.56" y="356.65" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R2</text>
+<rect x="433.33" y="259.39" width="48.45" height="60.56" fill="#dae5ef" stroke="#344958"/>
+<text x="457.56" y="293.67" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R3</text>
+<rect x="433.33" y="189.14" width="48.45" height="60.56" fill="#dae5ef" stroke="#344958"/>
+<text x="457.56" y="223.42" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R4</text>
+<rect x="571.42" y="378.90" width="53.30" height="52.49" fill="#e9d9a4" stroke="#344958"/>
+<text x="598.07" y="409.14" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R1</text>
+<rect x="571.42" y="316.72" width="53.30" height="52.49" fill="#e9d9a4" stroke="#344958"/>
+<text x="598.07" y="346.96" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R2</text>
+<rect x="571.42" y="254.54" width="53.30" height="52.49" fill="#e9d9a4" stroke="#344958"/>
+<text x="598.07" y="284.79" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R3</text>
+<rect x="571.42" y="192.37" width="53.30" height="52.49" fill="#e9d9a4" stroke="#344958"/>
+<text x="598.07" y="222.61" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="700">R4</text>
+<text x="135.37" y="101.00" fill="#2d3a47" font-size="12" text-anchor="middle" font-weight="700">Aisle 1</text>
+<text x="261.34" y="101.00" fill="#2d3a47" font-size="12" text-anchor="middle" font-weight="700">Aisle 2</text>
+<text x="399.42" y="101.00" fill="#2d3a47" font-size="12" text-anchor="middle" font-weight="700">Aisle 3</text>
+<text x="537.50" y="101.00" fill="#2d3a47" font-size="12" text-anchor="middle" font-weight="700">Aisle 4</text>
+<text x="61.00" y="461.76" fill="#506c83" font-size="10" text-anchor="start" font-weight="400">Front cross-aisle</text>
+<text x="61.00" y="511.76" fill="#2d3a47" font-size="11" text-anchor="start" font-weight="700">Inbound / outbound staging</text>
+<text x="61.00" y="126.00" fill="#506c83" font-size="10" text-anchor="start" font-weight="400">Rear cross-aisle</text>
+<rect x="182.35" y="571.77" width="32.00" height="18.00" rx="4" fill="#2d3a47"/>
+<text x="198.35" y="584.77" fill="#ffffff" font-size="10" text-anchor="middle" font-weight="700">D01</text>
+<line x1="182.35" y1="605.00" x2="214.35" y2="605.00" stroke="#b46a72" stroke-width="5"/>
+<text x="198.35" y="624.00" fill="#2d3a47" font-size="11" text-anchor="middle" font-weight="400">Vehicle loading / unloading</text>
+<text x="53.00" y="649.00" fill="#2d3a47" font-size="10" text-anchor="start" font-weight="400">0</text>
+<text x="214.50" y="649.00" fill="#2d3a47" font-size="10" text-anchor="end" font-weight="400">10 m</text>
+<line x1="53.00" y1="657.00" x2="214.50" y2="657.00" stroke="#2d3a47" stroke-width="3"/>
+<line x1="53.00" y1="651.00" x2="53.00" y2="663.00" stroke="#2d3a47" stroke-width="2"/>
+<line x1="133.75" y1="651.00" x2="133.75" y2="663.00" stroke="#2d3a47" stroke-width="2"/>
+<line x1="214.50" y1="651.00" x2="214.50" y2="663.00" stroke="#2d3a47" stroke-width="2"/>
+<rect x="750.00" y="87.00" width="270.00" height="565.00" rx="16" fill="#ffffff" stroke="#d7dfe4"/>
+<text x="772.00" y="120.00" fill="#2d3a47" font-size="17" text-anchor="start" font-weight="700">Footprint and clearance</text>
+<text x="772.00" y="146.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="400">38.4 × 30.65 m modeled area</text>
+<text x="772.00" y="167.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="400">4.2 m clear picking aisle</text>
+<text x="772.00" y="199.00" fill="#2d3a47" font-size="17" text-anchor="start" font-weight="700">Rack bay dimensions by aisle</text>
+<text x="772.00" y="221.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">Span × depth × overall rack height</text>
+<rect x="772.00" y="241.00" width="15.00" height="15.00" fill="#f7c8d3" stroke="#536575" rx="2"/>
+<text x="797.00" y="253.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="700">A1  Picking</text>
+<text x="797.00" y="270.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">2.85 × 2.25 × 5.2 m</text>
+<rect x="772.00" y="288.00" width="15.00" height="15.00" fill="#dae5ef" stroke="#536575" rx="2"/>
+<text x="797.00" y="300.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="700">A2  Ambient</text>
+<text x="797.00" y="317.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">2.85 × 3 × 6.1 m</text>
+<rect x="772.00" y="335.00" width="15.00" height="15.00" fill="#dae5ef" stroke="#536575" rx="2"/>
+<text x="797.00" y="347.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="700">A3  Ambient</text>
+<text x="797.00" y="364.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">2.85 × 3 × 6.1 m</text>
+<rect x="772.00" y="382.00" width="15.00" height="15.00" fill="#e9d9a4" stroke="#536575" rx="2"/>
+<text x="797.00" y="394.00" fill="#2d3a47" font-size="13" text-anchor="start" font-weight="700">A4  Bulk</text>
+<text x="797.00" y="411.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">3.25 × 3.3 × 6.4 m</text>
+<text x="772.00" y="460.00" fill="#2d3a47" font-size="17" text-anchor="start" font-weight="700">Rack elevation</text>
+<rect x="774.00" y="478.00" width="64.00" height="75.00" fill="#fff4e5" stroke="#344958" stroke-width="2"/>
+<line x1="774.00" y1="553.00" x2="838.00" y2="553.00" stroke="#344958" stroke-width="2"/>
+<text x="806.00" y="546.00" fill="#2d3a47" font-size="10" text-anchor="middle" font-weight="400">L1</text>
+<line x1="774.00" y1="528.00" x2="838.00" y2="528.00" stroke="#344958" stroke-width="2"/>
+<text x="806.00" y="521.00" fill="#2d3a47" font-size="10" text-anchor="middle" font-weight="400">L2</text>
+<line x1="774.00" y1="503.00" x2="838.00" y2="503.00" stroke="#344958" stroke-width="2"/>
+<text x="806.00" y="496.00" fill="#2d3a47" font-size="10" text-anchor="middle" font-weight="400">L3</text>
+<text x="853.00" y="492.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">L1 is the lowest shelf</text>
+<text x="853.00" y="516.00" fill="#2d3a47" font-size="12" text-anchor="start" font-weight="400">0.25 m first deck</text>
+<text x="853.00" y="540.00" fill="#2d3a47" font-size="11" text-anchor="start" font-weight="400">Dimensions vary by aisle</text>
+<line x1="772.00" y1="586.00" x2="810.00" y2="586.00" stroke="#506c83" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="820.00" y="590.00" fill="#2d3a47" font-size="11" text-anchor="start" font-weight="400">Walkable route centerline</text>
+<text x="772.00" y="619.00" fill="#2d3a47" font-size="11" text-anchor="start" font-weight="400">D01 marks the indoor dock handoff.</text>
+</svg>
