@@ -3,8 +3,8 @@
 {% block title %}Orders{% endblock %}
 {% block content %}
 <header class="page-head">
-  <div><p class="eyebrow">ORDER MANAGEMENT</p><h1>Orders</h1><p class="subtitle">Find a delivery, inspect its items, or add a new order.</p></div>
-  <a class="button primary" href="{{ url_for('order_new') }}"><span class="icon icon-plus" aria-hidden="true"></span> New order</a>
+  <div><p class="eyebrow">ORDER MANAGEMENT</p><h1>Orders</h1><p class="subtitle">Find deliveries and view their items, booking slots, and shipment allocations.</p></div>
+  {% if not g.public_guest %}<a class="button primary" href="{{ url_for('order_new') }}"><span class="icon icon-plus" aria-hidden="true"></span> New order</a>{% endif %}
 </header>
 <section class="panel">
   {{ filters('orders', 'Tracking number, business group, or city', q, filter_controls, clear_args, has_filters) }}

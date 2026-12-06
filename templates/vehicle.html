@@ -23,7 +23,7 @@
 {% endfor %}
 </div>
 {% else %}
-<section class="panel detail"><h2>Vehicle specifications</h2><a class="button secondary" href="{{ url_for('records.new',kind='vehicle-specifications',vehicleID=vehicle.vehicleID) }}">Add specifications</a></section>
+<section class="panel detail"><h2>Vehicle specifications</h2>{% if not g.public_guest %}<a class="button secondary" href="{{ url_for('records.new',kind='vehicle-specifications',vehicleID=vehicle.vehicleID) }}">Add specifications</a>{% endif %}</section>
 {% endif %}
 <div class="details-grid section-gap">
   <section class="panel detail"><h2>Vehicle record</h2><dl>

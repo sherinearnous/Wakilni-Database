@@ -54,9 +54,10 @@ def protect_online_demo():
     hosted = app.config["RENDER_HOSTED"]
     if app.config["PUBLIC_DEMO"]:
         g.public_guest = not authorized or len(password) < 12
-        if (g.public_guest and request.method in ("GET", "HEAD")
-                and request.endpoint not in OPERATOR_PAGES):
-            return None
+        if g.public_guest and request.endpoint != "operator_login":
+            if request.method in ("GET", "HEAD", "OPTIONS") and request.endpoint not in OPERATOR_PAGES:
+                return None
+            return (render_template("read_only.html"), 403, {"Cache-Control": "no-store"})
     elif request.endpoint == "health" or (not password and not hosted):
         return None
     if hosted and len(password) < 12:
@@ -66,6 +67,11 @@ def protect_online_demo():
     return Response("Use the demo login to open Wakilni.\n", 401,
                     {"WWW-Authenticate": 'Basic realm="Wakilni class demo", charset="UTF-8"',
                      "Cache-Control": "no-store"})
+
+
+@app.get("/operator")
+def operator_login():
+    return redirect(url_for("records.hub"))
 
 
 @app.get("/health")

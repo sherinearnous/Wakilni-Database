@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Public demo{% endblock %}
+{% block content %}
+<section class="panel detail">
+  <h1>This page is for editing</h1>
+  <p>Anyone can browse the public Wakilni demo. Record changes are available to operators.</p>
+  <a class="button primary" href="{{ url_for('home') }}">Back to the public demo</a>
+</section>
+{% endblock %}

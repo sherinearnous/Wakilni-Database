@@ -33,7 +33,7 @@
 </section>
 <section class="panel">
   <div class="panel-head split"><h2>Shipment allocations</h2>
-    {% if can_assign %}<a class="button primary small" href="{{ url_for('order_assign', order_id=order.orderID) }}"><span class="icon icon-shipments" aria-hidden="true"></span> Assign shipment</a>{% endif %}
+    {% if can_assign and not g.public_guest %}<a class="button primary small" href="{{ url_for('order_assign', order_id=order.orderID) }}"><span class="icon icon-shipments" aria-hidden="true"></span> Assign shipment</a>{% endif %}
   </div>
   {% if allocations %}
   <div class="table-wrap"><table><thead><tr><th>Shipment</th><th>Allocated units</th><th>Status</th></tr></thead><tbody>

@@ -2,7 +2,7 @@
 {% from "components.html" import badge, filters, pagination %}
 {% block title %}Vehicles{% endblock %}
 {% block content %}
-<header class="page-head"><div><p class="eyebrow">FLEET DIRECTORY</p><h1>Vehicles</h1><p class="subtitle">Find vehicles by registration, dispatch class, truck body, powertrain, or status.</p></div><a class="button primary" href="{{ url_for('records.new',kind='vehicles') }}">Add vehicle</a></header>
+<header class="page-head"><div><p class="eyebrow">FLEET DIRECTORY</p><h1>Vehicles</h1><p class="subtitle">Find vehicles by registration, dispatch class, truck body, powertrain, or status.</p></div>{% if not g.public_guest %}<a class="button primary" href="{{ url_for('records.new',kind='vehicles') }}">Add vehicle</a>{% endif %}</header>
 <section class="panel">
   {{ filters('vehicles', 'Registration, vehicle ID, or type', q, filter_controls, clear_args, has_filters) }}
   {% if rows %}<div class="table-wrap"><table>

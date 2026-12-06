@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ table }} records{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('records.hub') }}">‹ Add records</a>
+<a class="back" href="{{ url_for('home' if g.public_guest else 'records.hub') }}">‹ {{ 'Overview' if g.public_guest else 'Add records' }}</a>
 <header class="page-head"><div><p class="eyebrow">RECORD DIRECTORY</p><h1>{{ table }} records</h1><p class="subtitle">{{ total }} matching records</p></div>
-<a class="button primary" href="{{ url_for('records.new', kind=kind) }}">Add {{ table|lower }}</a></header>
+{% if not g.public_guest %}<a class="button primary" href="{{ url_for('records.new', kind=kind) }}">Add {{ table|lower }}</a>{% endif %}</header>
 <section class="panel">
 <form class="search-form" method="get"><label>Search <input name="q" value="{{ q }}"></label><button class="button primary">Search</button></form>
 <div class="table-wrap"><table><thead><tr>{% for k in display %}<th>{{ label(k) }}</th>{% endfor %}</tr></thead>

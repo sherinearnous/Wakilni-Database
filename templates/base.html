@@ -25,8 +25,8 @@
       <a href="{{ url_for('products') }}" {% if active in ['products', 'product_detail'] %}aria-current="page"{% endif %}><span class="icon icon-products" aria-hidden="true"></span> Products</a>
       <a href="{{ url_for('warehouses') }}" {% if active in ['warehouses', 'warehouse_detail'] %}aria-current="page"{% endif %}><span class="icon icon-warehouse" aria-hidden="true"></span> Warehouses</a>
       <a href="{{ url_for('movements') }}" {% if active in ['movements', 'movement_detail'] %}aria-current="page"{% endif %}><span class="icon icon-movements" aria-hidden="true"></span> Inventory movements</a>
-      <a class="nav-new" href="{{ url_for('order_new') }}" {% if active == 'order_new' %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> New order</a>
-      <a href="{{ url_for('records.hub') }}" {% if active in ['records.hub', 'records.new', 'records.directory'] %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> Add records</a>
+      {% if not g.public_guest %}<a class="nav-new" href="{{ url_for('order_new') }}" {% if active == 'order_new' %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> New order</a>{% endif %}
+      {% if not g.public_guest %}<a href="{{ url_for('records.hub') }}" {% if active in ['records.hub', 'records.new', 'records.directory'] %}aria-current="page"{% endif %}><span class="icon icon-plus" aria-hidden="true"></span> Add records</a>{% endif %}
     </nav>
     <div class="sidebar-footer"><span></span><div>{{ 'Public class demo' if g.public_guest else 'Online class demo' if config.RENDER_HOSTED else 'Local demo' }}<small>{{ 'Synthetic sample data' if g.public_guest else 'Changes reset on restart' if config.RENDER_HOSTED else 'SQLite database' }}</small></div></div>
   </aside>

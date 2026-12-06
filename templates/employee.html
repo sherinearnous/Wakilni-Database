@@ -16,7 +16,7 @@
 <section class="panel detail"><h2>Direct reports</h2>{% for report in reports %}
 <p><a class="text-link" href="{{ url_for('records.employee',employee_id=report.employeeID) }}">{{ report.firstName }} {{ report.lastName }}</a> · {{ report.jobTitle }}</p>
 {% else %}<p class="form-note">No direct reports.</p>{% endfor %}</section></div>
-<section class="panel detail section-gap"><div class="panel-head"><h2>Ergonomic assessments</h2><a class="button secondary" href="{{ url_for('records.new',kind='assessments',employeeID=employee.employeeID) }}">Add assessment</a></div>
+<section class="panel detail section-gap"><div class="panel-head"><h2>Ergonomic assessments</h2>{% if not g.public_guest %}<a class="button secondary" href="{{ url_for('records.new',kind='assessments',employeeID=employee.employeeID) }}">Add assessment</a>{% endif %}</div>
 {% if history %}
 <p class="form-note">Latest assessment · {{ latest.lastPhysicalAssessmentDate }}. Lift figures describe the recorded assessment conditions.</p>
 {% for a in history %}<details class="assessment" {% if loop.first %}open{% endif %}><summary>{{ a.assessmentDate }}</summary><dl class="location-grid">

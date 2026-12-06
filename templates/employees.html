@@ -3,7 +3,7 @@
 {% block title %}Employees{% endblock %}
 {% block content %}
 <header class="page-head"><div><p class="eyebrow">PEOPLE AND WAREHOUSES</p><h1>Employees</h1><p class="subtitle">Browse staffing, warehouse assignments, and employee profiles.</p></div>
-<a class="button primary" href="{{ url_for('records.new',kind='employees') }}">Add employee</a></header>
+{% if not g.public_guest %}<a class="button primary" href="{{ url_for('records.new',kind='employees') }}">Add employee</a>{% endif %}</header>
 <section class="panel">
 <form class="people-filters" method="get">
 <label>Search<input name="q" placeholder="Name, ID or job title" value="{{ filters.q }}"></label>

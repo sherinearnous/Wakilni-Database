@@ -7,7 +7,7 @@
     <p class="eyebrow">E-COMMERCE FULFILLMENT</p>
     <h1>Operations <em>overview</em></h1>
     <p class="subtitle">Follow orders, stock, and shipments from the fulfillment desk.</p>
-    <a class="button primary" href="{{ url_for('order_new') }}"><span class="icon icon-plus" aria-hidden="true"></span> New order</a>
+    {% if not g.public_guest %}<a class="button primary" href="{{ url_for('order_new') }}"><span class="icon icon-plus" aria-hidden="true"></span> New order</a>{% else %}<a class="button primary" href="{{ url_for('orders') }}"><span class="icon icon-orders" aria-hidden="true"></span> Browse orders</a>{% endif %}
   </div>
   <img class="hero-art" src="{{ url_for('static', filename='art/parcel-courier.webp') }}" alt="" width="840" height="560" fetchpriority="high">
 </header>
